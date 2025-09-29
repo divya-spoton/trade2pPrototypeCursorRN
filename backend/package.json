@@ -1,21 +1,26 @@
 {
   "name": "backend",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Trading app prototype backend",
+  "main": "src/server.ts",
   "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "start": "tsx src/server.ts",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs",
+  "type": "module",
   "dependencies": {
-    "@types/express": "^5.0.3",
-    "@types/node": "^24.5.2",
     "express": "^5.1.0",
-    "nodemon": "^3.1.10",
-    "ts-node": "^10.9.2",
-    "typescript": "^5.9.2"
+    "cors": "^2.8.5"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.1",
+    "typescript": "^5.9.2",
+    "@types/node": "^24.5.2",
+    "@types/express": "^5.0.3",
+    "@types/cors": "^2.8.17"
   }
 }
