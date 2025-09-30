@@ -3,8 +3,7 @@ import { requireAuth } from '../middleware/auth.js';
 import { ordersByUser, tradesByUser, balancesByUser } from '../data/stores.js';
 import { findSymbolInfo, getPrice } from '../data/market.js';
 import { generateId, nowIso } from '../utils.js';
-import { LedgerType } from '../types.js';
-import type { Order, OrderSide, OrderType, OrderStatus, Trade, User } from '../types.js';
+import type { LedgerType, Order, OrderSide, OrderType, OrderStatus, Trade, User } from '../types.js';
 import { ledgerByUser } from '../data/stores.js';
 
 export const ordersRouter = Router();

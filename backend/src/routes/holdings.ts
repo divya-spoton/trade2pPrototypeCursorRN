@@ -3,7 +3,7 @@ import { requireAuth } from '../middleware/auth.js';
 import { holdingsByUser } from '../data/stores.js';
 import { getPrice } from '../data/market.js';
 import { nowIso } from '../utils.js';
-import { Holding, User } from '../types.js';
+import type { Holding, User } from '../types.js';
 
 export const holdingsRouter = Router();
 

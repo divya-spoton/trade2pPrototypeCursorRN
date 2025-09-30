@@ -1,13 +1,14 @@
 import { Router, type Request, type Response } from 'express';
 import { usersById } from '../data/stores.js';
 import { nowIso, generateToken } from '../utils.js';
-import { User } from '../types.js';
+import type { User } from '../types.js';
 
 export const authRouter = Router();
 
 // POST /api/auth/register
 authRouter.post('/register', (req: Request, res: Response) => {
-  const { firebaseUid, phone, email, fullName, username, pan, bankAccount } = req.body ?? {};
+  const { firebaseUid, email, fullName, username, pan, bankAccount } = req.body ?? {};
+  console.log("authRouter /register", req.body);
   if (!firebaseUid || typeof firebaseUid !== 'string') {
     return res.status(400).json({ error: 'firebaseUid is required' });
   }
@@ -15,14 +16,14 @@ authRouter.post('/register', (req: Request, res: Response) => {
     const existing = usersById.get(firebaseUid)!;
     return res.status(200).json(existing);
   }
-  if (!phone || !email || !fullName || !username || !pan || !bankAccount) {
+  if (!email || !fullName || !username || !pan || !bankAccount) {
     return res.status(400).json({ error: 'Missing required fields' });
   }
   const token = generateToken(firebaseUid);
   const user: User = {
     id: firebaseUid,
     firebaseUid,
-    phone,
+    phone: '9999999999', // Placeholder
     email,
     fullName,
     username,

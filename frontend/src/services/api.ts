@@ -1,7 +1,7 @@
 import axios from 'axios';
 import * as SecureStore from 'expo-secure-store';
 
-const BASE_URL = 'http://localhost:3000/api';
+const BASE_URL = 'http://192.168.4.234:3000/api';
 
 export const api = axios.create({
   baseURL: BASE_URL,
@@ -30,6 +30,7 @@ export type ApiUser = {
 };
 
 export type KycPayload = {
+  firebaseUid: string;
   email: string;
   fullName: string;
   username: string;
@@ -40,14 +41,28 @@ export type KycPayload = {
   addressImageBase64: string;
 };
 
+function normalizeAuthResponse(raw: any) {
+  const token = String(raw.token ?? '');
+  const user = {
+    id: String(raw?.id ?? raw?.firebaseUid ??''),
+    name: String(raw?.fullName ?? raw?.name ?? ''),
+    phone: String(raw.phone ?? ''),
+    email: raw?.email,
+    username: raw?.username,
+    kycStatus: raw?.kycStatus?.toUpperCase?.()
+  } as ApiUser;
+
+  return { token, user };
+}
+
 export async function register(payload: KycPayload) {
   const res = await api.post('/auth/register', payload);
-  return res.data as { token: string; user: ApiUser };
+  return normalizeAuthResponse(res.data);
 }
 
 export async function login(phone: string, otp: string) {
   const res = await api.post('/auth/login', { phone, otp });
-  return res.data as { token: string; user: ApiUser };
+  return normalizeAuthResponse(res.data);
 }
 
 export async function getProfile() {
@@ -150,4 +165,6 @@ export async function withdraw(amount: number, bankAccountId: string) {
   return res.data as { success: boolean };
 }
 
-
+export function generateID(prefix: string): string {
+  return `${prefix}_${Math.random().toString(36).slice(2)}_${Date.now().toString(36)}`;
+};

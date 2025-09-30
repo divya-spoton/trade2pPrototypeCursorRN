@@ -11,7 +11,7 @@ import { healthRouter } from './routes/health.js';
 
 export const app = express();
 app.use(cors());
-app.use(express.json({ limit: '2mb' }));
+app.use(express.json({ limit: '50mb' }));
 
 // Mount routes
 app.use('/api/auth', authRouter);

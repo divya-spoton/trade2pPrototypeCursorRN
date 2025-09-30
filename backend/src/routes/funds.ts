@@ -2,7 +2,7 @@ import { Router, type Request, type Response } from 'express';
 import { requireAuth } from '../middleware/auth.js';
 import { balancesByUser, ledgerByUser, paymentOrdersByUser, withdrawalsByUser } from '../data/stores.js';
 import { generateId, nowIso } from '../utils.js';
-import { LedgerType, LedgerEntry, PaymentOrder, User, Withdrawal } from '../types.js';
+import type { LedgerType, LedgerEntry, PaymentOrder, User, Withdrawal } from '../types.js';
 
 export const fundsRouter = Router();
 

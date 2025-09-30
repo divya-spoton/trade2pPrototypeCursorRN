@@ -2,7 +2,7 @@ import { Router, type Request, type Response } from 'express';
 import { requireAuth } from '../middleware/auth.js';
 import { usersById } from '../data/stores.js';
 import { nowIso } from '../utils.js';
-import { User } from '../types.js';
+import type { User } from '../types.js';
 
 export const userRouter = Router();
 

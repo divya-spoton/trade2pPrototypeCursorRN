@@ -5,7 +5,7 @@ import { router } from 'expo-router';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { useAuthStore } from '@/src/store/auth';
-import { register, KycPayload } from '@/src/services/api';
+import { register, KycPayload, generateID} from '@/src/services/api';
 
 export default function OnboardingScreen() {
   const [email, setEmail] = useState('');
@@ -68,6 +68,7 @@ export default function OnboardingScreen() {
     try {
       setSubmitting(true);
       const payload: KycPayload = {
+        firebaseUid: generateID('uid'),
         email: email.trim(),
         fullName: fullName.trim(),
         username: username.trim(),
@@ -81,7 +82,8 @@ export default function OnboardingScreen() {
       await login(token, user);
       router.replace('/(tabs)');
     } catch (e) {
-      setErrors((prev) => ({ ...prev, submit: 'Failed to submit KYC. Please try again.' }));
+      console.log(e);
+      setErrors((prev) => ({ ...prev, submit: 'Failed to submit KYC. Please try again: ' + e }));
     } finally {
       setSubmitting(false);
     }

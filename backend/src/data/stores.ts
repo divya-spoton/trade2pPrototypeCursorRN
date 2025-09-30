@@ -1,4 +1,4 @@
-import { Balance, LedgerEntry, Order, Trade, User, PaymentOrder, Withdrawal, Holding } from '../types.js';
+import type { Balance, LedgerEntry, Order, Trade, User, PaymentOrder, Withdrawal, Holding } from '../types.js';
 
 export const usersById = new Map<string, User>();
 
